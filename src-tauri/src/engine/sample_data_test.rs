@@ -126,13 +126,13 @@ fn sample_sales_inventory() {
     assert_eq!(shape.columns.len(), 5, "order_items column count");
 }
 
-/// Run once to create `Sample_data/parasql-demo.parasql` for manual app testing:
+/// Run once to create `Sample_data/parql-demo.parql` for manual app testing:
 /// `cargo test --lib generate_sample_workspace -- --ignored --nocapture`
 #[test]
-#[ignore = "writes Sample_data/parasql-demo.parasql for manual testing"]
+#[ignore = "writes Sample_data/parql-demo.parql for manual testing"]
 fn generate_sample_workspace() {
     let dir = sales_dir();
-    let mut ws = Workspace::new("ParaSQL demo");
+    let mut ws = Workspace::new("ParQL demo");
     for (name, file) in SALES_TABLES {
         let abs = dir.join(file);
         let mut t = ws_table(name, &abs);
@@ -162,16 +162,16 @@ fn generate_sample_workspace() {
               GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 10"
             .into(),
     });
-    let path = sample_dir().join("parasql-demo.parasql");
+    let path = sample_dir().join("parql-demo.parql");
     super::catalog::write_workspace(path.to_str().unwrap(), &ws).unwrap();
     eprintln!("wrote {}", path.display());
 }
 
 #[test]
 fn demo_workspace_file_loads() {
-    let path = sample_dir().join("parasql-demo.parasql");
+    let path = sample_dir().join("parql-demo.parql");
     if !path.exists() {
-        eprintln!("parasql-demo.parasql missing; run the ignored generator first");
+        eprintln!("parql-demo.parql missing; run the ignored generator first");
         return;
     }
     let ws = super::catalog::load_workspace(path.to_str().unwrap()).unwrap();
@@ -215,7 +215,7 @@ fn workspace_views_match_direct_parquet_reads() {
 /// edge cases the grid depends on.
 #[test]
 fn query_result_edge_cases() {
-    let tmp = std::env::temp_dir().join(format!("parasql_types_it_{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("parql_types_it_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).unwrap();
     let path = tmp.join("types.parquet");
@@ -348,7 +348,7 @@ fn generate_sales_sample_files() {
 
 #[test]
 fn generated_star_schema_multi_file_analytics() {
-    let dir = std::env::temp_dir().join(format!("parasql_sales_it_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("parql_sales_it_{}", std::process::id()));
     let conn = Connection::open_in_memory().unwrap();
     generate_sales_schema(&conn, &dir).unwrap();
 
@@ -413,7 +413,7 @@ fn generated_star_schema_multi_file_analytics() {
 
 #[test]
 fn large_file_pagination_search_and_materialization() {
-    let dir = std::env::temp_dir().join(format!("parasql_large_it_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("parql_large_it_{}", std::process::id()));
     let conn = Connection::open_in_memory().unwrap();
     generate_sales_schema(&conn, &dir).unwrap();
     let path = dir.join("orders.parquet");
@@ -463,7 +463,7 @@ fn write_users_parquet(path: &Path) {
 
 #[test]
 fn edit_round_trip_persists_and_undo_restores() {
-    let tmp = std::env::temp_dir().join(format!("parasql_edit_it_{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("parql_edit_it_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).unwrap();
     let copy = tmp.join("users_copy.parquet");
@@ -544,7 +544,7 @@ fn edit_round_trip_persists_and_undo_restores() {
 
 #[test]
 fn missing_workspace_table_can_be_relinked() {
-    let tmp = std::env::temp_dir().join(format!("parasql_relink_it_{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("parql_relink_it_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).unwrap();
     let src = tmp.join("users_src.parquet");

@@ -2,7 +2,7 @@ import { writable } from 'svelte/store';
 import type { Workspace, TableMeta } from '../types';
 
 export interface WorkspaceState {
-  /** Absolute path of the .parasql file, or null when none is open */
+  /** Absolute path of the .parql file, or null when none is open */
   path: string | null;
   doc: Workspace | null;
   activeView: 'query' | 'data' | 'charts';

@@ -2,7 +2,7 @@ import { writable } from 'svelte/store';
 
 export type RowDensity = 'compact' | 'comfortable';
 export type SchemaDialect = 'duckdb' | 'postgres' | 'mysql' | 'sqlite';
-export type ThemeName = 'simple' | 'parasql';
+export type ThemeName = 'simple' | 'parql';
 
 interface Settings {
   darkMode: boolean;
@@ -20,7 +20,7 @@ const RECENT_LIMIT = 10;
 function getDefaultSettings(): Settings {
   return {
     darkMode: false,
-    theme: 'parasql',
+    theme: 'parql',
     pageSize: 500,
     dateFormat: 'YYYY-MM-DD',
     floatFormat: 'standard',
@@ -34,13 +34,15 @@ function loadSettings(): Settings {
   if (typeof window !== 'undefined') {
     try {
       const saved =
+        localStorage.getItem('parql-settings') ??
         localStorage.getItem('parasql-settings') ??
         localStorage.getItem('parquet-viewer-settings');
       if (saved) {
         const raw = JSON.parse(saved) as Record<string, unknown>;
         const merged = { ...getDefaultSettings(), ...raw } as Settings;
-        // Legacy name: the original theme was renamed to "simple"
+        // Legacy names: the original theme became "simple", and "parasql" is now "parql"
         if ((raw.theme as string) === 'default') merged.theme = 'simple';
+        if ((raw.theme as string) === 'parasql') merged.theme = 'parql';
         return merged;
       }
     } catch (e) {
@@ -56,7 +58,7 @@ function createSettingsStore() {
 
   function save(settings: Settings) {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('parasql-settings', JSON.stringify(settings));
+      localStorage.setItem('parql-settings', JSON.stringify(settings));
       // Apply dark mode to document
       if (settings.darkMode) {
         document.documentElement.classList.add('dark');
@@ -64,7 +66,7 @@ function createSettingsStore() {
         document.documentElement.classList.remove('dark');
       }
       // Apply brand theme to document
-      document.documentElement.classList.toggle('theme-parasql', settings.theme === 'parasql');
+      document.documentElement.classList.toggle('theme-parql', settings.theme === 'parql');
     }
   }
 

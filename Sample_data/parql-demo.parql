@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "ParaSQL demo",
+  "name": "ParQL demo",
   "tables": [
     {
       "name": "products",

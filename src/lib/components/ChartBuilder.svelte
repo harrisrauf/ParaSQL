@@ -246,7 +246,7 @@
     {#if charts.length === 0}
       <div class="side-hint">
         Build a chart from a query result, then save it — charts travel with
-        your <code>.parasql</code> workspace.
+        your <code>.parql</code> workspace.
       </div>
     {/if}
     {#each charts as c (c.id)}

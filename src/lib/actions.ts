@@ -422,7 +422,7 @@ export async function copyRowAsJson(row: RowData): Promise<void> {
 import { workspaceStore } from './stores/workspace';
 import type { Workspace, WorkspaceTable, TableMeta, TableSummary } from './types';
 
-const PARASQL_FILTER = [{ name: 'ParaSQL Workspace', extensions: ['parasql'] }];
+const PARQL_FILTER = [{ name: 'ParQL Workspace', extensions: ['parql', 'parasql'] }];
 
 function emptyWorkspace(name: string): Workspace {
   return {
@@ -457,7 +457,7 @@ async function persist(doc: Workspace, path: string): Promise<Workspace> {
 
 export async function newWorkspaceFlow(): Promise<boolean> {
   if (!(await confirmDiscardChanges())) return false;
-  const selected = await pickSave({ filters: PARASQL_FILTER });
+  const selected = await pickSave({ filters: PARQL_FILTER });
   if (!selected) return false;
   try {
     await cmds.closeEditor().catch(() => {});
@@ -480,7 +480,7 @@ export async function openWorkspaceFlow(path?: string): Promise<boolean> {
   if (!(await confirmDiscardChanges())) return false;
   let selected = path;
   if (!selected) {
-    const res = await pickOpen({ multiple: false, filters: PARASQL_FILTER });
+    const res = await pickOpen({ multiple: false, filters: PARQL_FILTER });
     if (!res) return false;
     selected = res;
   }
@@ -515,7 +515,7 @@ export async function saveWorkspaceFlow(): Promise<boolean> {
 export async function saveWorkspaceAsFlow(): Promise<boolean> {
   const s = get(workspaceStore);
   if (!s.doc) return false;
-  const selected = await pickSave({ defaultPath: `${s.doc.name}.parasql`, filters: PARASQL_FILTER });
+  const selected = await pickSave({ defaultPath: `${s.doc.name}.parql`, filters: PARQL_FILTER });
   if (!selected) return false;
   try {
     await cmds.saveWorkspace(selected, s.doc);

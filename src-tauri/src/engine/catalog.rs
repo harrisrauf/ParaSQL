@@ -178,7 +178,7 @@ pub fn write_workspace(path: &str, ws: &Workspace) -> Result<(), String> {
     let raw = serde_json::to_string_pretty(&doc)
         .map_err(|e| format!("Failed to serialize workspace: {}", e))?;
     // Write to a sibling temp file and atomically replace, so an interrupted
-    // save can never leave a truncated .parasql behind.
+    // save can never leave a truncated .parql behind.
     let tmp = format!("{}.tmp-{}", path, std::process::id());
     if let Err(e) = std::fs::write(&tmp, raw) {
         let _ = std::fs::remove_file(&tmp);

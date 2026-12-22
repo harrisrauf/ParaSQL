@@ -1,7 +1,7 @@
 [package]
-name = "parasql"
+name = "parql"
 version = "0.2.0"
-description = "The SQL workbench for Parquet files — query, explore, edit, and export data from any folder of Parquet."
+description = "ParQL — the Parquet query language. Query, explore, edit, and export data from any folder of Parquet."
 authors = ["Harris Rauf"]
 license = "MIT"
 repository = "https://github.com/harrisrauf/ParaSQL"
@@ -9,7 +9,7 @@ homepage = "https://github.com/harrisrauf/ParaSQL"
 edition = "2021"
 
 [lib]
-name = "parasql_lib"
+name = "parql_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

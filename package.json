@@ -1,9 +1,9 @@
 {
-  "name": "parasql",
+  "name": "parql",
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "description": "The SQL workbench for Parquet files — query, explore, edit, and export data from any Parquet file or folder.",
+  "description": "ParQL — the Parquet query language. Query, explore, edit, and export data from any Parquet file or folder.",
   "license": "MIT",
   "author": "Harris Rauf",
   "homepage": "https://github.com/harrisrauf/ParaSQL",

@@ -239,7 +239,7 @@
       <DataGrid />
     {:else}
       <div class="welcome">
-        <h1>ParaSQL</h1>
+        <h1>ParQL</h1>
         <p>Open a .parquet file, or create a workspace to query many files as tables.</p>
         <div class="welcome-actions">
           <button onclick={() => openFileFlow()} class="open-btn">Open File</button>

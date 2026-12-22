@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to ParaSQL are documented in this file.
+All notable changes to ParQL are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -10,11 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Chart builder** — turn the latest query result into a bar, line, area, pie,
-  or scatter chart, split by a column, and save charts into the `.parasql`
+  or scatter chart, split by a column, and save charts into the `.parql`
   workspace (ECharts).
 
 ### Changed
 
+- **Renamed the app from ParaSQL to ParQL** — the Parquet query language.
+  Workspaces now default to the `.parql` extension (existing `.parasql` files
+  still open), the brand theme/settings migrate automatically, and the Tauri
+  identifier is now `com.parql.desktop`.
 - Upgraded the bundled DuckDB engine to **2.0.1 LTS** (from 1.5.5) and Arrow to
   60. User queries follow DuckDB 2.0's parser: lambdas use `lambda x: ...`
   instead of `x -> ...`, `~`/`!~` match substrings, untyped `NULL` stays NULL,
@@ -29,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.0] - 2026-09-13
 
-The first public release of ParaSQL — a full Parquet workbench, not just a viewer.
+The first public release of ParQL — a full Parquet workbench, not just a viewer.
 
 ### Added
 
@@ -40,7 +44,7 @@ The first public release of ParaSQL — a full Parquet workbench, not just a vie
   filters, full-table search, inline editing with type awareness, row
   insert/delete, and keyboard navigation.
 - **Workspace mode**: add individual Parquet files or scan folders; every file
-  becomes a queryable table. Workspaces are stored as portable `.parasql` files
+  becomes a queryable table. Workspaces are stored as portable `.parql` files
   with relative paths and can be re-opened on any machine.
 - **Editable tables**: open a workspace table for editing (with a size guard,
   default 2 GB) or edit a single Parquet file directly; export the result back
@@ -51,7 +55,7 @@ The first public release of ParaSQL — a full Parquet workbench, not just a vie
   timestamps, arrays, structs, and maps.
 - **Unit test suite** for the DuckDB engine, workspace catalog, undo
   fidelity, and export paths (`cargo test --lib`).
-- Application branding: ParaSQL identity, icons, and a portable demo workspace
+- Application branding: ParQL identity, icons, and a portable demo workspace
   included in `Sample_data/`.
 
 ### Security & robustness

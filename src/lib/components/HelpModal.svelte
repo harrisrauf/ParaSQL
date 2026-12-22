@@ -33,7 +33,7 @@
     {
       icon: 'layers',
       title: 'Build a workspace',
-      body: 'Workspace → New Workspace, then Add Table… or Add Folder… — every file becomes a SQL table. Save it as a portable .parasql file with relative paths you can commit or share.',
+      body: 'Workspace → New Workspace, then Add Table… or Add Folder… — every file becomes a SQL table. Save it as a portable .parql file with relative paths you can commit or share.',
       note: 'Workspace tables are query-only for now; multi-file editing is on the roadmap.',
     },
     {
@@ -122,12 +122,12 @@
     class="help-modal"
     role="dialog"
     aria-modal="true"
-    aria-label="How to use ParaSQL"
+    aria-label="How to use ParQL"
     tabindex="-1"
     onclick={(e) => e.stopPropagation()}
   >
     <div class="help-header">
-      <span class="help-title">How to use ParaSQL</span>
+      <span class="help-title">How to use ParQL</span>
       <button class="help-close" aria-label="Close" onclick={onClose}>×</button>
     </div>
 

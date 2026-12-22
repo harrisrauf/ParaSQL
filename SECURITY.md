@@ -20,7 +20,7 @@ reasonable window to ship a fix before any public disclosure.
 
 ## Security model
 
-ParaSQL is a local desktop application:
+ParQL is a local desktop application:
 
 - All data stays on your machine. There are no network calls, accounts, or
   telemetry.

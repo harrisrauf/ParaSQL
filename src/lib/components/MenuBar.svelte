@@ -160,9 +160,9 @@
               action: () => settings.setTheme('simple'),
             },
             {
-              label: 'ParaSQL',
-              checked: theme === 'parasql',
-              action: () => settings.setTheme('parasql'),
+              label: 'ParQL',
+              checked: theme === 'parql',
+              action: () => settings.setTheme('parql'),
             },
           ],
         },
@@ -206,8 +206,8 @@
       id: 'help',
       label: 'Help',
       items: [
-        { label: 'How to Use ParaSQL', action: () => (helpOpen = true) },
-        { label: 'About ParaSQL', action: () => alert('ParaSQL v0.2.0\nThe SQL workbench for Parquet files.\nPowered by DuckDB, built with Tauri + Svelte.') },
+        { label: 'How to Use ParQL', action: () => (helpOpen = true) },
+        { label: 'About ParQL', action: () => alert('ParQL v0.2.0\nThe Parquet query language.\nPowered by DuckDB, built with Tauri + Svelte.') },
       ],
     },
   ]);

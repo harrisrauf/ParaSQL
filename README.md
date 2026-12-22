@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/logo-256.png" width="120" alt="ParaSQL logo" />
+<img src="docs/assets/logo-256.png" width="120" alt="ParQL logo" />
 
-# ParaSQL
+# ParQL
 
-**The SQL workbench for Parquet files.**
+**The Parquet query language.**
 Query, explore, edit, and ship data from any Parquet file or folder — with the
 power of DuckDB and the feel of a spreadsheet.
 
@@ -17,19 +17,27 @@ power of DuckDB and the feel of a spreadsheet.
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
-[Quick start](#quick-start) · [Features](#features) · [Performance](#performance) · [Technical specifications](#technical-specifications) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
+[Screenshots](#screenshots) · [Quick start](#quick-start) · [Features](#features) · [Performance](#performance) · [Technical specifications](#technical-specifications) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md)
 
-<img src="docs/assets/social-preview.png" alt="ParaSQL — the SQL workbench for Parquet files" />
+<img src="docs/assets/social-preview.png" alt="ParQL — the Parquet query language" />
 
 </div>
 
 ---
 
-![ParaSQL light theme — SQL results joined across multiple Parquet tables](docs/assets/screenshot-query.png)
+## Screenshots
 
-## Why ParaSQL exists
+[![ParQL — SQL results joined across multiple Parquet tables](docs/assets/screenshot-query.png)](docs/assets/screenshot-query.png)
 
-I started building ParaSQL while I was learning — I was creating my own
+| Explore and edit in a spreadsheet grid | Build charts from query results |
+| :---: | :---: |
+| [![ParQL data grid — editable Parquet table with toolbar](docs/assets/screenshot-grid.png)](docs/assets/screenshot-grid.png) | [![ParQL chart builder — bar chart from a SQL query](docs/assets/screenshot-charts.png)](docs/assets/screenshot-charts.png) |
+
+[![ParQL dark theme — query workspace](docs/assets/screenshot-dark.png)](docs/assets/screenshot-dark.png)
+
+## Why ParQL exists
+
+I started building ParQL while I was learning — I was creating my own
 embeddings model for a larger product I had in mind.
 
 A surprising amount of that work wasn't modelling at all: it was sorting through,
@@ -37,7 +45,7 @@ cleaning, and modifying a lot of Parquet data. I wanted to open a file, fix rows
 and columns, and query across many files — without writing a script for every
 small change.
 
-So I started building the tool I needed. ParaSQL began as a single-file Parquet
+So I started building the tool I needed. ParQL began as a single-file Parquet
 editor and grew into something bigger: a multi-file analysis and database
 management tool built on Parquet. It's free, open source, and runs entirely on
 your machine.
@@ -67,7 +75,7 @@ your machine.
 ### 🗂 Workspace mode — a database made of files
 - **Add files or scan folders**: each Parquet file becomes a queryable table.
   Mixed schemas are unioned automatically.
-- Workspaces save to a portable **`.parasql`** file with relative paths — commit
+- Workspaces save to a portable **`.parql`** file with relative paths — commit
   it, share it, reopen it on another machine.
 - Workspace tables are **query-only for now** — multi-file editing is on the
   roadmap. Single files open in the full editor with atomic Parquet saves.
@@ -129,8 +137,8 @@ Grab the installer for your platform from the
 ### Build from source
 
 ```bash
-git clone https://github.com/harrisrauf/ParaSQL.git
-cd ParaSQL
+git clone https://github.com/harrisrauf/ParaSQL.git parql
+cd parql
 npm install
 npm run tauri dev        # or: npm run tauri build
 ```
@@ -145,11 +153,11 @@ npm install
 npx tauri build --bundles nsis
 ```
 
-That writes `src-tauri/target/release/bundle/nsis/ParaSQL_<version>_x64-setup.exe`.
+That writes `src-tauri/target/release/bundle/nsis/ParQL_<version>_x64-setup.exe`.
 Launch the installer straight from your terminal — no folder browsing needed:
 
 ```bash
-src-tauri\target\release\bundle\nsis\ParaSQL_0.2.0_x64-setup.exe
+src-tauri\target\release\bundle\nsis\ParQL_0.2.0_x64-setup.exe
 ```
 
 Plain `npx tauri build` builds both the `.msi` and the `.exe` setup; on macOS
@@ -158,7 +166,7 @@ and Linux the same command produces `.dmg` / `.AppImage` / `.deb`.
 ### First five minutes
 
 1. **Open a file** (`File → Open File…`) — or open the bundled demo workspace
-   at `Sample_data/parasql-demo.parasql`.
+   at `Sample_data/parql-demo.parql`.
 2. **Query it.** Hit the Query tab and run:
    ```sql
    SELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue
@@ -210,7 +218,7 @@ and Linux the same command produces `.dmg` / `.AppImage` / `.deb`.
 ├────────────────────────────────────────────────────────────┤
 │ Rust engine — DuckDB 2.0 (bundled), Arrow, atomic file I/O  │
 ├────────────────────────────────────────────────────────────┤
-│ Parquet files on disk  ·  .parasql workspace (JSON)         │
+│ Parquet files on disk  ·  .parql workspace (JSON)           │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -282,11 +290,11 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup,
 project layout, testing, and PR guidelines. Looking for a place to start? Check
 the `good first issue` label.
 
-If ParaSQL saves you an afternoon, **a ⭐ helps other analysts find it.**
+If ParQL saves you an afternoon, **a ⭐ helps other analysts find it.**
 
 ## License
 
 [MIT](LICENSE) © 2026 Harris Rauf
 
-ParaSQL is an independent project and is not affiliated with DuckDB Labs or the
+ParQL is an independent project and is not affiliated with DuckDB Labs or the
 Tauri project.

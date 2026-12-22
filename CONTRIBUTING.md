@@ -1,6 +1,6 @@
-# Contributing to ParaSQL
+# Contributing to ParQL
 
-Thanks for wanting to make ParaSQL better. This guide gets you from clone to
+Thanks for wanting to make ParQL better. This guide gets you from clone to
 green checks as fast as possible.
 
 ## Ways to contribute
@@ -31,8 +31,8 @@ On Linux you also need the usual Tauri system packages
 ### Run it
 
 ```bash
-git clone https://github.com/harrisrauf/ParaSQL.git
-cd ParaSQL
+git clone https://github.com/harrisrauf/ParaSQL.git parql
+cd parql
 npm install
 npm run tauri dev
 ```
@@ -62,9 +62,9 @@ src/                     Svelte 5 frontend (runes)
 src-tauri/src/
   commands.rs            #[tauri::command] layer (async, spawn_blocking)
   engine/duckdb.rs       DuckDB engine: open, query, edit, undo, export
-  engine/catalog.rs      .parasql workspace model (portable paths)
+  engine/catalog.rs      .parql workspace model (portable paths)
   engine/engine_test.rs  Rust unit tests
-Sample_data/             demo workspace (sales fixtures + parasql-demo.parasql)
+Sample_data/             demo workspace (sales fixtures + parql-demo.parql)
 ```
 
 ### How the layers talk

@@ -54,8 +54,8 @@
   --success-text: #a8e6b8;
 }
 
-/* ParaSQL brand theme — light: white canvas, navy ink */
-:root.theme-parasql {
+/* ParQL brand theme — light: white canvas, navy ink */
+:root.theme-parql {
   --bg: #ffffff;
   --panel-bg: #f7f9fc;
   --toolbar-bg: #f7f9fc;
@@ -73,8 +73,8 @@
   --scrollbar-thumb-hover: #aebfd3;
 }
 
-/* ParaSQL brand theme — dark: navy canvas, white ink */
-:root.theme-parasql.dark {
+/* ParQL brand theme — dark: navy canvas, white ink */
+:root.theme-parql.dark {
   --bg: #001531;
   --panel-bg: #041d3f;
   --toolbar-bg: #031a38;
@@ -157,31 +157,31 @@ body {
   background-color: #264f78 !important;
 }
 
-/* ParaSQL brand theme: tint CodeMirror to the navy palette */
-:root.theme-parasql.dark .cm-editor {
+/* ParQL brand theme: tint CodeMirror to the navy palette */
+:root.theme-parql.dark .cm-editor {
   background-color: #001531;
 }
 
-:root.theme-parasql.dark .cm-gutters {
+:root.theme-parql.dark .cm-gutters {
   background-color: #041d3f;
   border-right-color: #123055;
   color: #7f97b8;
 }
 
-:root.theme-parasql.dark .cm-content {
+:root.theme-parql.dark .cm-content {
   color: #eaf1fa;
 }
 
-:root.theme-parasql.dark .cm-activeLine,
-:root.theme-parasql.dark .cm-activeLineGutter {
+:root.theme-parql.dark .cm-activeLine,
+:root.theme-parql.dark .cm-activeLineGutter {
   background-color: #082850;
 }
 
-:root.theme-parasql.dark .cm-selectionBackground {
+:root.theme-parql.dark .cm-selectionBackground {
   background-color: #123f73 !important;
 }
 
-:root.theme-parasql.dark .cm-cursor {
+:root.theme-parql.dark .cm-cursor {
   border-left-color: #ffffff;
 }
 

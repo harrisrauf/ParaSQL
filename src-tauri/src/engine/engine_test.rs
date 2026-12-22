@@ -514,7 +514,7 @@ fn workspace_save_load_resolves_paths_and_flags_missing() {
     use std::path::Path;
 
     let dir = tempdir().unwrap();
-    let ws_path = dir.path().join("test.parasql");
+    let ws_path = dir.path().join("test.parql");
     let p1 = dir.path().join("a.parquet");
     let p2 = dir.path().join("b.parquet");
     write_sample_parquet(&p1);
