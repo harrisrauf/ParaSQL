@@ -30,7 +30,7 @@ updates:
         update-types:
           - patch
     ignore:
-      # duckdb pins arrow ^58 — the arrow crate has to stay in lockstep.
+      # duckdb pins arrow ^60 — the arrow crate has to stay in lockstep.
       - dependency-name: arrow
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions

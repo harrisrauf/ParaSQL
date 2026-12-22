@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or scatter chart, split by a column, and save charts into the `.parasql`
   workspace (ECharts).
 
+### Changed
+
+- Upgraded the bundled DuckDB engine to **2.0.1 LTS** (from 1.5.5) and Arrow to
+  60. User queries follow DuckDB 2.0's parser: lambdas use `lambda x: ...`
+  instead of `x -> ...`, `~`/`!~` match substrings, untyped `NULL` stays NULL,
+  and integer `//`/`%` by zero now error.
+
 ### Planned
 
 - Pivot tables

@@ -20,7 +20,7 @@ green checks as fast as possible.
 | Tool | Version | Notes |
 | ---- | ------- | ----- |
 | Node.js | 20+ | frontend tooling |
-| Rust | stable (1.77+) | `rustup` recommended |
+| Rust | stable (1.88+) | `rustup` recommended |
 | Tauri CLI | via npm (`@tauri-apps/cli`) | installed by `npm install` |
 | WebView2 | Windows 10/11 | preinstalled on modern Windows; [download](https://developer.microsoft.com/microsoft-edge/webview2/) otherwise |
 

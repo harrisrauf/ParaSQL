@@ -11,9 +11,9 @@ power of DuckDB and the feel of a spreadsheet.
 [![CI](https://github.com/harrisrauf/ParaSQL/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/harrisrauf/ParaSQL/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
-![Built with Rust](https://img.shields.io/badge/Rust-1.77%2B-orange?logo=rust&logoColor=white)
+![Built with Rust](https://img.shields.io/badge/Rust-1.88%2B-orange?logo=rust&logoColor=white)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)
-![DuckDB 1.5](https://img.shields.io/badge/DuckDB-1.5-FFF000?logo=duckdb&logoColor=black)
+![DuckDB 2.0](https://img.shields.io/badge/DuckDB-2.0-FFF000?logo=duckdb&logoColor=black)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
@@ -208,7 +208,7 @@ and Linux the same command produces `.dmg` / `.AppImage` / `.deb`.
 ├────────────────────────────────────────────────────────────┤
 │ Typed IPC wrappers  →  Tauri commands (async, sandboxed)    │
 ├────────────────────────────────────────────────────────────┤
-│ Rust engine — DuckDB 1.5 (bundled), Arrow, atomic file I/O  │
+│ Rust engine — DuckDB 2.0 (bundled), Arrow, atomic file I/O  │
 ├────────────────────────────────────────────────────────────┤
 │ Parquet files on disk  ·  .parasql workspace (JSON)         │
 └────────────────────────────────────────────────────────────┘
@@ -219,7 +219,7 @@ and Linux the same command produces `.dmg` / `.AppImage` / `.deb`.
 | Layer | Technology |
 | ----- | ---------- |
 | Shell | [Tauri 2](https://tauri.app) (Rust) |
-| Engine | [DuckDB 1.5](https://duckdb.org) (bundled), [Arrow](https://arrow.apache.org) |
+| Engine | [DuckDB 2.0](https://duckdb.org) (bundled), [Arrow](https://arrow.apache.org) |
 | Frontend | [Svelte 5](https://svelte.dev) + TypeScript, CodeMirror 6, TanStack Virtual |
 | Formats | Parquet (Snappy/Zstd/Gzip/LZ4/Brotli), CSV, JSON, XLSX |
 | Tests | Rust unit tests — engine, undo fidelity, workspace catalog, exports |
